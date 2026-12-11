@@ -108,7 +108,7 @@ A turn acts for the owner in a private chat and for the owner's own messages in 
 - `mcp-config.json` is a read-only mount, so its mode is the host's: run `chmod 600 mcp-config.json` as the user that owns `./run` (uid 1000). The entrypoint warns when `guest` can read it.
 - Guest turns still share the container's network, and servers in `mcp-config.json` that are not in `AGENT_OWNER_ONLY_MCP` still reach them.
 
-Upgrading from 1.x: this is a new major tag. Move your `FROM` to `:2`, and expect `run/claude-guest` to move to `run/guest/config` on the first start.
+Upgrading from 1.x: this is a new major tag. Move your `FROM` to `:2`, and expect `run/claude-guest` to move to `run/guest/config` on the first start. Snapshot or copy the `run` volume before that first start: if the move fails (a full disk, or a name too long once the staging suffix is added), startup refuses, and the restart policy retries on a partly moved volume.
 
 ## How it works
 
