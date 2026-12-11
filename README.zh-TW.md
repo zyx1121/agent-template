@@ -70,6 +70,8 @@ gh repo create my-agent --template zyx1121/agent-template --private --clone
 
 要升級 fork，改 `FROM` 的 tag 就好。
 
+從 1.x 升到 `:2` 前，先替 `run` volume 做快照或複製一份：第 1 次啟動會把 `run/claude-guest` 搬到 `run/guest/config`，搬移失敗(磁碟滿，或名稱加上暫存後綴太長)時啟動會拒絕，重啟策略會在搬到一半的 volume 上一直重試。
+
 ### 跟它對話
 
 - 私訊：直接傳訊息。`/new` 開始新的對話。
